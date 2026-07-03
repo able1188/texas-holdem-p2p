@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P2P 德州扑克</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- PeerJS CDN -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <!-- 大厅：创建/加入房间 -->
+  <div id="lobby" class="screen">
+    <h1>🂡 P2P 德州扑克</h1>
+    <div class="lobby-box">
+      <input id="nameInput" placeholder="你的昵称" maxlength="10" />
+      <div class="lobby-actions">
+        <button id="createBtn">创建房间</button>
+        <div class="divider">或</div>
+        <input id="roomInput" placeholder="房间号 / 粘贴链接" />
+        <button id="joinBtn">加入房间</button>
+      </div>
+      <p class="hint" id="lobbyHint"></p>
+    </div>
+  </div>
+
+  <!-- 牌桌 -->
+  <div id="table" class="screen hidden">
+    <div class="topbar">
+      <span id="roomLabel"></span>
+      <button id="copyLinkBtn" class="small">📋 复制邀请链接</button>
+      <button id="startBtn" class="small hidden">开始/下一局</button>
+    </div>
+
+    <div class="board">
+      <div id="community" class="community-cards"></div>
+      <div id="potInfo" class="pot-info">底池: 0</div>
+    </div>
+
+    <div id="seats" class="seats"></div>
+
+    <!-- 操作区 -->
+    <div id="controls" class="controls hidden">
+      <button data-action="fold">弃牌</button>
+      <button data-action="check">过牌</button>
+      <button data-action="call">跟注</button>
+      <button data-action="raise">加注</button>
+      <input id="raiseAmount" type="number" min="0" placeholder="加注额" />
+    </div>
+
+    <div id="log" class="log"></div>
+  </div>
+
+  <script src="js/deck.js"></script>
+  <script src="js/evaluator.js"></script>
+  <script src="js/poker-engine.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

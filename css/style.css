@@ -1,0 +1,104 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: #0b3d2e;
+  color: #f0f0f0;
+  min-height: 100vh;
+}
+.screen { max-width: 960px; margin: 0 auto; padding: 20px; }
+.hidden { display: none !important; }
+
+/* 大厅 */
+#lobby { text-align: center; padding-top: 60px; }
+#lobby h1 { font-size: 42px; margin-bottom: 30px; }
+.lobby-box {
+  background: rgba(0,0,0,0.3); border-radius: 12px;
+  padding: 30px; max-width: 380px; margin: 0 auto;
+}
+.lobby-box input {
+  width: 100%; padding: 12px; margin: 8px 0;
+  border-radius: 8px; border: none; font-size: 15px;
+}
+.lobby-actions button {
+  width: 100%; padding: 12px; margin: 6px 0;
+  border: none; border-radius: 8px; cursor: pointer;
+  font-size: 15px; background: #e8b923; color: #222; font-weight: bold;
+}
+.lobby-actions button:hover { background: #f5c633; }
+.divider { margin: 10px 0; color: #aaa; }
+.hint { margin-top: 12px; color: #ffd; font-size: 13px; min-height: 18px; }
+
+/* 顶栏 */
+.topbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px;
+  margin-bottom: 16px; flex-wrap: wrap;
+}
+button.small {
+  padding: 6px 12px; border: none; border-radius: 6px;
+  cursor: pointer; background: #e8b923; color: #222; font-weight: bold;
+}
+
+/* 牌桌 */
+.board {
+  background: radial-gradient(ellipse at center, #1a6b4f, #0b3d2e);
+  border: 3px solid #0a2a1f; border-radius: 100px;
+  padding: 30px; text-align: center; margin-bottom: 20px;
+}
+.community-cards {
+  display: flex; gap: 8px; justify-content: center;
+  min-height: 90px; align-items: center;
+}
+.pot-info { margin-top: 16px; font-size: 18px; font-weight: bold; }
+
+/* 扑克牌 */
+.card {
+  width: 60px; height: 84px; background: #fff; color: #222;
+  border-radius: 6px; display: flex; align-items: center;
+  justify-content: center; font-size: 22px; font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.card.red { color: #d32f2f; }
+.card.back {
+  background: repeating-linear-gradient(45deg,#2a4d8f,#2a4d8f 6px,#1e3a6e 6px,#1e3a6e 12px);
+  color: transparent;
+}
+
+/* 座位 */
+.seats {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.seat {
+  background: rgba(0,0,0,0.35); border-radius: 10px; padding: 12px;
+  border: 2px solid transparent;
+}
+.seat.active { border-color: #e8b923; box-shadow: 0 0 10px #e8b923; }
+.seat.folded { opacity: 0.4; }
+.seat .pname { font-weight: bold; margin-bottom: 4px; }
+.seat .pstack { font-size: 13px; color: #ffd; }
+.seat .pbet { font-size: 13px; color: #8fd; }
+.seat .phand { display: flex; gap: 4px; margin-top: 8px; }
+.seat .phand .card { width: 40px; height: 56px; font-size: 15px; }
+.seat .ptag { font-size: 11px; color: #aaa; }
+
+/* 操作区 */
+.controls {
+  display: flex; gap: 10px; padding: 14px;
+  background: rgba(0,0,0,0.4); border-radius: 10px;
+  align-items: center; flex-wrap: wrap; margin-bottom: 16px;
+}
+.controls button {
+  padding: 10px 18px; border: none; border-radius: 8px;
+  cursor: pointer; font-size: 15px; font-weight: bold;
+  background: #e8b923; color: #222;
+}
+.controls button:disabled { background: #555; color: #999; cursor: not-allowed; }
+.controls input { width: 100px; padding: 8px; border-radius: 6px; border: none; }
+
+/* 日志 */
+.log {
+  background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px;
+  height: 140px; overflow-y: auto; font-size: 13px; line-height: 1.6;
+}
+.log div { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 2px 0; }
